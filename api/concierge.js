@@ -40,10 +40,8 @@ export async function askPortfolioConcierge({
     throw err;
   }
 
-  const client = new GoogleGenAI({
-    apiKey,
-    httpOptions: { timeout: 22000 }
-  });
+  const startedAt = Date.now();
+  const client = new GoogleGenAI({ apiKey });
 
   const params = {
     model: MODEL_ID,
@@ -60,7 +58,24 @@ export async function askPortfolioConcierge({
     params.previous_interaction_id = previousInteractionId;
   }
 
-  const interaction = await client.interactions.create(params);
+  console.log("[concierge] Calling interactions.create", {
+    model: MODEL_ID,
+    hasPrev: Boolean(previousInteractionId),
+    msgLen: message.length,
+    ctxLen: portfolioContext ? JSON.stringify(portfolioContext).length : 0
+  });
+
+  const interaction = await client.interactions.create(params, {
+    timeout_ms: 18000,
+    maxRetries: 0,
+    automatic_continuation: false
+  });
+
+  console.log("[concierge] Success", {
+    ms: Date.now() - startedAt,
+    id: interaction.id,
+    status: interaction.status
+  });
 
   return {
     reply: interaction.output_text ?? "",
@@ -107,9 +122,15 @@ export default async function handler(req, res) {
 
     res.status(200).json(result);
   } catch (error) {
-    console.error("Concierge API error:", error);
-    res.status(500).json({
+    console.error("Concierge API error:", {
+      name: error?.name,
+      status: error?.status || error?.statusCode,
+      code: error?.code,
+      message: error?.message
+    });
+    res.status(error?.statusCode === 400 ? 400 : 500).json({
       error: "CONCIERGE_REQUEST_FAILED",
+      status: error?.status || error?.statusCode || undefined,
       message: error?.message || "Failed to generate response."
     });
   }
