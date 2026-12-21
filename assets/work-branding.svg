@@ -1,0 +1,47 @@
+<svg viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bBg" cx="48%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#282016"/>
+      <stop offset="58%" stop-color="#0d0e13"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </radialGradient>
+    <linearGradient id="bGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faecc9"/>
+      <stop offset="50%" stop-color="#d6b57c"/>
+      <stop offset="100%" stop-color="#87693a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bBg)"/>
+
+  <!-- Left: Catfish Gold 250g Packaging Pouch -->
+  <g transform="translate(150 115)">
+    <path d="M40 0 H290 L315 470 H15 Z" rx="18" fill="#14151c" stroke="url(#bGold)" stroke-width="1.6"/>
+    <line x1="36" y1="42" x2="294" y2="42" stroke="#d6b57c" stroke-opacity="0.35"/>
+    <text x="165" y="135" text-anchor="middle" fill="#f0dbb1" font-family="Georgia, serif" font-size="28" letter-spacing="3">CATFISH GOLD</text>
+    <text x="165" y="168" text-anchor="middle" fill="#9e9689" font-family="monospace" font-size="11" letter-spacing="2">HIGH PROTEIN · NATURAL</text>
+    <circle cx="165" cy="260" r="56" fill="#0b0c10" stroke="url(#bGold)" stroke-width="1.4"/>
+    <path d="M135 260 Q165 232 195 260 Q165 288 135 260 Z" stroke="url(#bGold)" stroke-width="1.4"/>
+    <text x="165" y="415" text-anchor="middle" fill="#d6b57c" font-family="monospace" font-size="14" letter-spacing="4">250 G</text>
+  </g>
+
+  <!-- Right: Class of 2025 Tote Bag & Ceramic Mug -->
+  <g transform="translate(555 110)">
+    <rect width="495" height="480" rx="22" fill="#0d0e13" stroke="url(#bGold)" stroke-width="1.4" stroke-opacity="0.7"/>
+    <!-- Tote Bag silhouette -->
+    <path d="M165 130 C165 65, 275 65, 275 130" stroke="url(#bGold)" stroke-width="4" fill="none"/>
+    <rect x="115" y="130" width="210" height="250" rx="12" fill="#171820" stroke="url(#bGold)" stroke-width="1.4"/>
+    <text x="220" y="184" text-anchor="middle" fill="#f0dbb1" font-family="Georgia, serif" font-size="20">WISUDA</text>
+    <text x="220" y="208" text-anchor="middle" fill="#d6b57c" font-family="monospace" font-size="11" letter-spacing="2">ANGKATAN KE-1</text>
+    <polygon points="220,235 245,260 220,285 195,260" stroke="url(#bGold)" stroke-width="1.5" fill="none"/>
+    <text x="220" y="340" text-anchor="middle" fill="#9e9689" font-family="monospace" font-size="10" letter-spacing="2">22 JUNI 2025</text>
+
+    <!-- Ceramic Mug -->
+    <g transform="translate(345 275)">
+      <rect width="84" height="104" rx="10" fill="#1b1c24" stroke="url(#bGold)" stroke-width="1.4"/>
+      <path d="M84 24 C112 24, 112 78, 84 78" stroke="url(#bGold)" stroke-width="3" fill="none"/>
+      <circle cx="42" cy="52" r="16" stroke="url(#bGold)" stroke-width="1.2"/>
+    </g>
+  </g>
+
+  <text x="600" y="662" text-anchor="middle" fill="#d6b57c" font-family="monospace" font-size="12" letter-spacing="4">BRANDING &amp; MERCHANDISE · CLASS OF 2025 &amp; PACKAGING</text>
+</svg>

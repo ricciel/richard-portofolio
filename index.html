@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Richard Adriel Wong — Visual Design &amp; Creative Portfolio 2026</title>
+  <meta name="description" content="Creative portfolio & personal branding of Richard Adriel Wong — Graphic Designer, Visual Storyteller, and Media Specialist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="home">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="#top" class="brand-mark" aria-label="Home">
+        <span class="monogram" id="navMonogram">R.</span>
+        <span class="brand-meta">
+          <span class="brand-name" id="navBrandName">Richard Adriel Wong</span>
+          <span class="brand-sub" id="navBrandTagline">Visual Design &amp; Creative Media</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#works" data-i18n-nav="works">Works</a>
+        <a href="./videos.html" data-i18n-nav="videos">Videos</a>
+        <a href="#disciplines" data-i18n-nav="capabilities">Capabilities</a>
+        <a href="#journey" data-i18n-nav="journey">Journey</a>
+        <a href="#concierge-section" data-i18n-nav="concierge">Concierge</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="btn-concierge-nav" id="openConciergeNav" type="button">
+          <span class="sparkle" aria-hidden="true">✦</span>
+          <span id="navAskAi">Ask AI</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow reveal">
+            <span class="eyebrow-line"></span>
+            <span class="mono-tag" id="heroLocation">JAKARTA, INDONESIA · AVAILABLE WORLDWIDE</span>
+          </div>
+
+          <h1 class="hero-title reveal" id="heroTitle"></h1>
+          <p class="hero-subtitle reveal" id="heroSubtitle"></p>
+
+          <div class="hero-cta-row reveal">
+            <a href="#works" class="btn-gold" id="heroCtaPrimary"></a>
+            <a href="./videos.html" class="btn-outline" id="heroCtaVideos"></a>
+            <button class="btn-outline" id="openConciergeHero" type="button">
+              <span class="sparkle" aria-hidden="true">✦</span>
+              <span id="heroCtaSecondary"></span>
+            </button>
+          </div>
+
+          <div class="hero-stats reveal" id="heroStats"></div>
+        </div>
+
+        <!-- Richard's Actual Formal Suit Portrait -->
+        <div class="hero-visual reveal">
+          <div class="sculpture-frame portrait-frame">
+            <div class="frame-corner tl"></div>
+            <div class="frame-corner tr"></div>
+            <div class="frame-corner bl"></div>
+            <div class="frame-corner br"></div>
+            <img
+              src="./assets/Foto-Richard.%20JPG.jpg"
+              alt="Richard Adriel Wong portrait in formal suit"
+              class="hero-image hero-portrait-img"
+              id="heroImage"
+            />
+            <div class="portrait-vignette" aria-hidden="true"></div>
+            <div class="floating-atelier-badge">
+              <span class="mono-tag" id="heroBadgeTag">RICHARD ADRIEL WONG · 2026</span>
+              <strong id="heroBadgeTitle">Graphic Design · Photo &amp; Video · Media</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Champagne Marquee -->
+    <section class="marquee-strip" aria-label="Core Capabilities">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </section>
+
+    <!-- Selected Works -->
+    <section class="section container" id="works">
+      <div class="section-header reveal">
+        <div>
+          <span class="mono-tag gold-text" id="worksEyebrow"></span>
+          <h2 class="section-title" id="worksTitle"></h2>
+        </div>
+        <div class="filter-bar" id="worksFilterBar" role="tablist" aria-label="Filter portfolio works"></div>
+      </div>
+
+      <div class="works-grid" id="worksGrid"></div>
+
+      <!-- Dedicated Video Page Teaser Banner -->
+      <div class="video-teaser-banner reveal">
+        <div>
+          <span class="mono-tag gold-text" id="videoBannerTag"></span>
+          <h3 class="video-banner-title" id="videoBannerTitle"></h3>
+          <p class="video-banner-desc" id="videoBannerDesc"></p>
+        </div>
+        <a href="./videos.html" class="btn-gold" id="videoBannerBtn"></a>
+      </div>
+    </section>
+
+    <!-- Disciplines & Software Stack -->
+    <section class="section container" id="disciplines">
+      <div class="section-header reveal">
+        <div>
+          <span class="mono-tag gold-text" id="discEyebrow"></span>
+          <h2 class="section-title" id="discTitle"></h2>
+        </div>
+        <p class="section-aside" id="discAside"></p>
+      </div>
+
+      <div class="software-dock reveal" id="softwareDock"></div>
+      <div class="disciplines-list" id="disciplinesList"></div>
+    </section>
+
+    <!-- Journey, Experience, Education & About -->
+    <section class="section container" id="journey">
+      <div class="atelier-panel reveal">
+        <div class="atelier-quote-block">
+          <span class="mono-tag gold-text" id="journeyEyebrow"></span>
+          <blockquote class="manifesto-quote" id="manifestoQuote"></blockquote>
+          <p class="about-narrative" id="aboutNarrative"></p>
+          <div class="manifesto-signature">
+            <span class="eyebrow-line"></span>
+            <span id="manifestoAuthor">Richard Adriel Wong</span>
+          </div>
+        </div>
+
+        <div class="journey-grid">
+          <div>
+            <span class="mono-tag gold-text" id="expHeading"></span>
+            <div class="timeline-list" id="experienceTimeline"></div>
+          </div>
+
+          <div class="credentials-col">
+            <div>
+              <span class="mono-tag gold-text" id="eduHeading"></span>
+              <div class="education-list" id="educationList"></div>
+            </div>
+            <div>
+              <span class="mono-tag gold-text" id="certHeading"></span>
+              <ul class="cert-list" id="certList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Gemini AI Concierge Showcase -->
+    <section class="section container" id="concierge-section">
+      <div class="concierge-showcase reveal">
+        <div class="concierge-intro">
+          <span class="mono-tag gold-text" id="conciergeEyebrow"></span>
+          <h2 class="section-title" id="conciergeTitle"></h2>
+          <p class="concierge-lead" id="conciergeLead"></p>
+          <div class="concierge-tech-pills">
+            <span class="tech-pill">Gemini 4 Hydrogen</span>
+            <span class="tech-pill">Interactions API</span>
+            <span class="tech-pill">ID · EN Auto-Switch</span>
+          </div>
+          <div class="concierge-prompts-wrap">
+            <span class="mono-tag" id="conciergeTryAsking"></span>
+            <div class="prompt-chips" id="inlinePromptChips"></div>
+          </div>
+        </div>
+
+        <div class="concierge-preview-card">
+          <div class="concierge-card-header">
+            <div class="concierge-identity">
+              <span class="concierge-orb" aria-hidden="true">✦</span>
+              <div>
+                <strong id="inlineConciergeTitle">Richard's AI Concierge</strong>
+                <span class="concierge-status" id="inlineModeBadge">Checking connection…</span>
+              </div>
+            </div>
+            <button class="btn-mini-gold" id="openConciergeFull" type="button">Expand Drawer ↗</button>
+          </div>
+
+          <div class="concierge-mini-stream" id="inlineConciergeMessages"></div>
+
+          <form class="concierge-input-row" id="inlineConciergeForm">
+            <input type="text" id="inlineConciergeInput" autocomplete="off" />
+            <button type="submit" class="btn-send" id="inlineSendBtn">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer container">
+    <div class="footer-cta reveal">
+      <span class="mono-tag gold-text" id="footerEyebrow"></span>
+      <h2 class="footer-title" id="footerTitle"></h2>
+      <p class="footer-subtext" id="footerSubtext"></p>
+      <div class="footer-actions">
+        <button class="btn-gold" id="copyEmailBtn" type="button">
+          <span id="footerEmailText">adrielchard14@gmail.com</span>
+          <span class="mono-tag copy-hint" id="copyHint">COPY</span>
+        </button>
+        <a class="btn-outline" id="whatsappBtn" href="https://wa.me/6285161141250" target="_blank" rel="noopener noreferrer"></a>
+        <a class="btn-outline" id="instagramBtn" href="https://instagram.com/richrd.ad" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="mono-tag" id="footerCopyright">© 2026 RICHARD ADRIEL WONG. ALL RIGHTS RESERVED.</span>
+      <div class="footer-socials" id="footerSocials"></div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Concierge Trigger -->
+  <button class="floating-concierge-btn" id="floatingConciergeBtn" type="button" aria-label="Open AI Portfolio Concierge">
+    <span class="floating-orb" aria-hidden="true">✦</span>
+    <span class="floating-label" id="floatingLabel">Ask Richard AI</span>
+  </button>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeCaseModal" type="button" aria-label="Close case study">✕</button>
+      <div class="modal-media-wrap">
+        <img id="modalImage" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <span class="mono-tag gold-text" id="modalNumberCategory"></span>
+          <span class="mono-tag" id="modalClientYear"></span>
+        </div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-story" id="modalStory"></p>
+
+        <div class="modal-columns">
+          <div>
+            <span class="mono-tag" id="modalFeaturedLabel">FEATURED WORKS</span>
+            <ul class="modal-list" id="modalMetrics"></ul>
+          </div>
+          <div>
+            <span class="mono-tag" id="modalDeliverablesLabel">DELIVERABLES</span>
+            <div class="modal-tags" id="modalDeliverables"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button class="btn-gold" id="askAboutCaseBtn" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over AI Concierge Drawer -->
+  <aside class="concierge-drawer-backdrop" id="conciergeDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="AI Portfolio Concierge">
+    <div class="concierge-drawer">
+      <div class="drawer-header">
+        <div class="concierge-identity">
+          <span class="concierge-orb" aria-hidden="true">✦</span>
+          <div>
+            <h3 id="drawerTitle">Richard's AI Concierge</h3>
+            <span class="concierge-status" id="drawerModeBadge">Gemini 4 Hydrogen</span>
+          </div>
+        </div>
+        <div class="drawer-header-actions">
+          <button class="icon-btn" id="toggleSettingsBtn" type="button" title="API Settings" aria-label="Toggle Gemini API settings">⚙</button>
+          <button class="icon-btn" id="resetChatBtn" type="button" title="New conversation" aria-label="Reset conversation">↺</button>
+          <button class="icon-btn" id="closeDrawerBtn" type="button" aria-label="Close concierge">✕</button>
+        </div>
+      </div>
+
+      <div class="drawer-settings" id="drawerSettings" hidden>
+        <p class="settings-note">
+          Runs live via <code>/api/concierge</code> (Node + <code>@google/genai</code>) when deployed. Testing statically? Paste a temporary Gemini API key below or stay in Demo Mode.
+        </p>
+        <div class="settings-row">
+          <input type="password" id="tempApiKeyInput" placeholder="Optional AIza... key for browser preview" autocomplete="off" />
+          <button type="button" class="btn-mini-gold" id="saveTempKeyBtn">Apply</button>
+        </div>
+      </div>
+
+      <div class="drawer-messages" id="drawerMessages"></div>
+      <div class="drawer-quick-prompts" id="drawerQuickPrompts"></div>
+
+      <form class="drawer-input-form" id="drawerForm">
+        <input type="text" id="drawerInput" autocomplete="off" />
+        <button type="submit" class="btn-send" id="drawerSendBtn">Send</button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="./portfolio-data.js"></script>
+  <script src="./portfolio-ui.js"></script>
+</body>
+</html>

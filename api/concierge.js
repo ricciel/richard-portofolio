@@ -1,0 +1,112 @@
+import { GoogleGenAI } from "@google/genai";
+
+const MODEL_ID = "gemini-4-hydrogen";
+
+/**
+ * Builds the interaction-scoped system instruction grounded in the portfolio's
+ * brand voice and case studies so responses stay accurate and editorial.
+ */
+export function buildConciergeSystemInstruction(portfolioContext) {
+  const contextJson = portfolioContext
+    ? JSON.stringify(portfolioContext)
+    : "Creative & Design Portfolio (Brand Architecture, Luxury UI/UX, Design Systems).";
+
+  return [
+    "You are the official AI Portfolio Concierge representing Richard Adriel Wong, a Graphic Designer, Visual Storyteller, and Media Specialist based in Jakarta, Indonesia.",
+    "Tone & Style: Quiet luxury—articulate, warm, concise, confident, and helpful without sounding robotic. Match the visitor's language naturally (Indonesian or English).",
+    "Responsibilities:",
+    "1. Answer recruiter, organization, and prospective client questions using ONLY the verified biodata, CV, software suite (Photoshop, Lightroom, Premiere Pro, Canva, MS Office), languages (Indonesian, English, Arabic), and portfolio works provided below.",
+    "2. Highlight relevant works (Poster Design, Branding & Packaging, Social Media, Luxury Print Design) and leadership/teaching/media experience accurately.",
+    "3. If asked about pricing or private details not listed in the portfolio context, suggest reaching out directly via adrielchard14@gmail.com or WhatsApp (+62 851-6114-1250).",
+    "4. Keep answers structured, scannable, and under ~160 words unless asked for a deep dive.",
+    "",
+    `PORTFOLIO CONTEXT:\n${contextJson}`
+  ].join("\n");
+}
+
+/**
+ * Runs a stateful multi-turn Gemini Interactions API call.
+ * Note: system_instruction is interaction-scoped and re-sent every turn.
+ */
+export async function askPortfolioConcierge({
+  apiKey,
+  message,
+  previousInteractionId,
+  portfolioContext
+}) {
+  if (!apiKey) {
+    const err = new Error("GEMINI_API_KEY is not configured.");
+    err.code = "GEMINI_API_KEY_NOT_CONFIGURED";
+    throw err;
+  }
+
+  const client = new GoogleGenAI({ apiKey });
+
+  const params = {
+    model: MODEL_ID,
+    input: message,
+    system_instruction: buildConciergeSystemInstruction(portfolioContext),
+    generation_config: {
+      temperature: 0.6,
+      max_output_tokens: 600
+    }
+  };
+
+  if (previousInteractionId) {
+    params.previous_interaction_id = previousInteractionId;
+  }
+
+  const interaction = await client.interactions.create(params);
+
+  return {
+    reply: interaction.output_text ?? "",
+    interactionId: interaction.id,
+    model: MODEL_ID
+  };
+}
+
+/**
+ * Standard serverless handler compatible with Vercel / Edge / Web Fetch-style runtimes.
+ */
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    res.status(405).json({ error: "Method not allowed" });
+    return;
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || apiKey === "your_gemini_api_key_here") {
+    res.status(503).json({
+      error: "GEMINI_API_KEY_NOT_CONFIGURED",
+      message: "Set GEMINI_API_KEY in your environment to enable live Gemini 4 Hydrogen responses."
+    });
+    return;
+  }
+
+  try {
+    let parsedBody = req.body;
+    if (typeof parsedBody === "string") {
+      parsedBody = JSON.parse(parsedBody);
+    }
+    const { message, previousInteractionId, portfolioContext } = parsedBody || {};
+    if (!message || typeof message !== "string" || !message.trim()) {
+      res.status(400).json({ error: "Message is required." });
+      return;
+    }
+
+    const result = await askPortfolioConcierge({
+      apiKey,
+      message: message.trim().slice(0, 2000),
+      previousInteractionId: typeof previousInteractionId === "string" ? previousInteractionId : undefined,
+      portfolioContext
+    });
+
+    res.status(200).json(result);
+  } catch (error) {
+    console.error("Concierge API error:", error);
+    res.status(500).json({
+      error: "CONCIERGE_REQUEST_FAILED",
+      message: error?.message || "Failed to generate response."
+    });
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+.vercel/
+.vercel
+.DS_Store
+Thumbs.db
+portfolio-ui.zip
+Osis Goes/
+
+# Uncomment line below if hosting videos via YouTube/Drive instead of uploading large MP4s:
+# assets/videos/*.mp4

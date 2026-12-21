@@ -1,0 +1,14 @@
+{
+  "name": "luxury-atelier-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Obsidian & Champagne Gold Personal Branding Portfolio with Gemini API Concierge",
+  "scripts": {
+    "start": "node scripts/local-server.mjs",
+    "dev": "node --watch scripts/local-server.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.8.0"
+  }
+}

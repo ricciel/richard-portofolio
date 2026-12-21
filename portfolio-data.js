@@ -1,0 +1,704 @@
+/**
+ * ============================================================================
+ * RICHARD ADRIEL WONG — BILINGUAL PORTFOLIO & VIDEO ARCHIVE DATA (EN / ID)
+ * Exact asset paths match files inside ./assets/
+ * ============================================================================
+ */
+window.PORTFOLIO_DATA = {
+  brand: {
+    monogram: "R.",
+    name: "Richard Adriel Wong",
+    shortName: "Richard",
+    email: "adrielchard14@gmail.com",
+    phoneDisplay: "+62 851-6114-1250",
+    whatsappUrl: "https://wa.me/6285161141250",
+    instagramHandle: "@richrd.ad",
+    instagramUrl: "https://instagram.com/richrd.ad",
+    heroPortrait: "./assets/Foto-Richard.%20JPG.jpg",
+    socials: [
+      { label: "Instagram (@richrd.ad)", href: "https://instagram.com/richrd.ad" },
+      { label: "WhatsApp", href: "https://wa.me/6285161141250" },
+      { label: "Email", href: "mailto:adrielchard14@gmail.com" }
+    ]
+  },
+
+  i18n: {
+    en: {
+      nav: {
+        tagline: "Visual Design & Creative Media",
+        works: "Works",
+        capabilities: "Capabilities",
+        journey: "Journey",
+        videos: "Videos",
+        concierge: "Concierge",
+        availability: "Open for Collaborations",
+        askAi: "Ask AI"
+      },
+      hero: {
+        location: "JAKARTA, INDONESIA · AVAILABLE WORLDWIDE",
+        headline: ["Transforming Ideas", "Into Meaningful", "Visual Stories."],
+        subcopy:
+          "Through graphic design, photo & video editing, and purposeful storytelling, I craft visual experiences that are not only aesthetic—but communicate with clarity, discipline, and lasting impact.",
+        ctaPrimary: "Explore Portfolio 2026",
+        ctaSecondary: "Ask Richard's AI Concierge",
+        ctaVideos: "Watch Video Reel →",
+        badgeTag: "RICHARD ADRIEL WONG · 2026",
+        badgeTitle: "Graphic Design · Photo & Video · Media",
+        stats: [
+          { value: "4", label: "Core Design Pillars" },
+          { value: "3", label: "Languages (ID · EN · AR)" },
+          { value: "Ps·Lr·Pr", label: "Adobe Creative Suite" },
+          { value: "2026", label: "Edition Portfolio" }
+        ]
+      },
+      marquee: [
+        "GRAPHIC DESIGN",
+        "BRANDING & PACKAGING",
+        "SOCIAL MEDIA CAMPAIGNS",
+        "POSTER KEY ART",
+        "LUXURY PRINT DESIGN",
+        "PREMIERE PRO VIDEO EDITING",
+        "VISUAL STORYTELLING"
+      ],
+      worksSection: {
+        eyebrow: "01 / SELECTED ARCHIVE",
+        titleStart: "Creative",
+        titleAccent: "Portfolio",
+        filters: [
+          { key: "all", label: "All (4)" },
+          { key: "poster", label: "Poster Design" },
+          { key: "branding", label: "Branding" },
+          { key: "social", label: "Social Media" },
+          { key: "print", label: "Print & Summary" }
+        ],
+        ctaCard: "View Collection Details →",
+        videoBannerTag: "MOTION & VIDEOGRAPHY",
+        videoBannerTitle: "Looking for Video Edits & Event Reels?",
+        videoBannerDesc:
+          "Explore my dedicated Motion & Video Showcase page featuring Premiere Pro storytelling, event aftermovies, and short-form reels.",
+        videoBannerBtn: "Open Videos Page →",
+        modalFeaturedLabel: "FEATURED WORKS",
+        modalDeliverablesLabel: "DELIVERABLES",
+        modalAskBtn: "✦ Ask AI Concierge about this collection"
+      },
+      works: [
+        {
+          id: "poster-key-art",
+          number: "01",
+          filterKey: "poster",
+          title: "Poster & Key Art Collection",
+          category: "Poster Design",
+          year: "2024 – 2026",
+          client: "Events, Cinema & Environmental Series",
+          image: "./assets/poster-asli.jpg.jpg",
+          aspect: "featured",
+          summary:
+            "High-impact visual posters & digital standee displays spanning cultural festivals, cinematic key art, and atmospheric nature campaigns.",
+          metrics: ["Lentera Festival VIXXI", "The Hidden College", "Celebrate the Day of Forest"],
+          deliverables: ["Event Key Art", "Cinematic Movie Poster", "Digital Standee Display", "Typography Direction"],
+          story:
+            "This curated poster series explores creative range—from high-energy multi-subject compositions like Lentera Festival VIXXI and Jejak Juang Persaudaraan, to moody atmospheric storytelling in The Hidden College, Blessed Friday, Celebrate the Day of Forest (21 March), and Relax With Nature."
+        },
+        {
+          id: "branding-merchandise",
+          number: "02",
+          filterKey: "branding",
+          title: "Class of 2025 & Catfish Gold",
+          category: "Branding Design",
+          year: "2025",
+          client: "Ma'had At-Tadzkir Nur Ghazali & FMCG",
+          image: "./assets/branding-asli.jpg.jpg",
+          aspect: "standard",
+          summary:
+            "Commemorative graduation merchandise (mug & tote bag) for Wisuda Angkatan ke-1 alongside hygienic retail pouch packaging for Catfish Gold (250g).",
+          metrics: ["Wisuda Angkatan ke-1 (22 Jun 2025)", "Catfish Gold 250g Pouch", "Tote Bag & Ceramic Mug"],
+          deliverables: ["Packaging Design", "Merchandise Direction", "Crest & Gold Ornament", "Print-Ready Mockups"],
+          story:
+            "Designed with careful attention to detail for the Class of 2025 graduation ceremony—serving as appreciation gifts that embody six years of unity, resilience, and identity—paired with clean, market-ready pouch packaging for Catfish Gold."
+        },
+        {
+          id: "social-media-visuals",
+          number: "03",
+          filterKey: "social",
+          title: "At-Tadzkir Social Media & Feed",
+          category: "Social Media",
+          year: "2025 – 2026",
+          client: "@attadzkir.nurghazali",
+          image: "./assets/socialmedia-asli.jpg.jpg",
+          aspect: "standard",
+          summary:
+            "Cohesive Instagram feed architecture, national day campaigns, and multi-frame event documentation collages with unified color grading.",
+          metrics: ["Selamat Hari Santri Nasional", "Marhaban Ya Ramadan", "Event & Stage Collages"],
+          deliverables: ["Instagram Feed System", "Event Documentation", "Lightroom Color Grading", "Carousel Storytelling"],
+          story:
+            "Managed visual communications and documentation for Pondok Pesantren At Tadzkir Nur Ghazali—turning live stage performances, cultural ceremonies, and religious milestones into a cohesive, scroll-stopping Instagram presence."
+        },
+        {
+          id: "print-vanguard",
+          number: "04",
+          filterKey: "print",
+          title: "The First Dawn & Content Suite",
+          category: "Print Design & Overview",
+          year: "2025 – 2026",
+          client: "Vanguard Generation & Portfolio Pillars",
+          image: "./assets/content-asli.jpg.jpg",
+          aspect: "featured",
+          summary:
+            "Signature gold-on-black appreciation cards for The First Dawn — Vanguard Generation alongside the unified four-pillar portfolio content showcase.",
+          metrics: ["The First Dawn — Vanguard Cards", "Gold-on-Obsidian Foil Look", "4-Pillar Content Architecture"],
+          deliverables: ["Luxury Card Layout", "Foil Ornament Framing", "Editorial Typography", "Cross-Media Direction"],
+          story:
+            "Created as a keepsake appreciation suite for The First Dawn — Vanguard Generation, pairing deep matte black surfaces with luminous gold filigree and classic serif typography alongside a cohesive cross-channel design overview."
+        }
+      ],
+      disciplinesSection: {
+        eyebrow: "02 / CAPABILITIES & SUITE",
+        titleStart: "Pillars of",
+        titleAccent: "Craft",
+        aside: "Combining Adobe creative precision with disciplined communication, leadership, and visual storytelling."
+      },
+      tools: [
+        { code: "Ps", name: "Adobe Photoshop", role: "Key Art, Retouching & Print" },
+        { code: "Lr", name: "Adobe Lightroom", role: "Color Grading & Photography" },
+        { code: "Pr", name: "Adobe Premiere Pro", role: "Video Editing & Reels" },
+        { code: "Cv", name: "Canva", role: "Rapid Social & Presentation Systems" }
+      ],
+      disciplines: [
+        {
+          index: "I",
+          title: "Graphic, Poster & Print Couture",
+          subtitle: "Event key art, luxury invitation cards, typography pairing, and print-ready layouts.",
+          timeline: "Photoshop · Canva",
+          highlights: [
+            "Festival, film-style & campaign poster composition",
+            "Luxury black-and-gold print cards & appreciation suites",
+            "High-resolution CMYK preparation & mockup presentation"
+          ]
+        },
+        {
+          index: "II",
+          title: "Brand Identity & Packaging",
+          subtitle: "Cohesive merchandise, commemorative collections, and clean commercial product packaging.",
+          timeline: "Photoshop · Branding",
+          highlights: [
+            "Product pouch packaging & label hierarchy (e.g., Catfish Gold)",
+            "Custom graduation & institutional merchandise (tote bags, mugs)",
+            "Consistent visual crest, color palette & storytelling"
+          ]
+        },
+        {
+          index: "III",
+          title: "Social Media, Photo & Video Media",
+          subtitle: "End-to-end event documentation, color grading, and engaging digital content production.",
+          timeline: "Lightroom · Premiere Pro",
+          highlights: [
+            "Live event photography, stage coverage & archival management",
+            "Instagram campaign visuals (Ramadan, Hari Santri, announcements)",
+            "Video editing & dynamic visual storytelling in Premiere Pro"
+          ]
+        }
+      ],
+      journeySection: {
+        eyebrow: "03 / ABOUT & CREDENTIALS",
+        manifesto:
+          "Great design is more than aesthetics—it is about creating impact, communicating clearly, and connecting meaningfully with people.",
+        aboutText:
+          "Welcome to my creative portfolio, a space where ideas are transformed into meaningful visual experiences. Through design, editing, and digital creativity, I strive to create works that are not only visually appealing but also able to communicate messages effectively. Currently contributing as Creative Design Staff at Mahir Bersuara and Staff at the Ministry of Digital Communication & Creative Media at MNCU Nation, alongside a strong foundation in disciplined leadership, teaching, and media management.",
+        expHeading: "EXPERIENCE TIMELINE",
+        eduHeading: "EDUCATION",
+        certHeading: "HONORS & CERTIFICATIONS",
+        experience: [
+          {
+            period: "Current",
+            role: "Staff, Ministry of Digital Communication & Creative Media",
+            org: "MNCU Nation — MNC University (@mncunation)",
+            points: [
+              "Producing digital communication assets, publication graphics, and creative media content for official campus channels.",
+              "Supporting student engagement and visual storytelling across MNCU Nation programs and announcements."
+            ]
+          },
+          {
+            period: "Current",
+            role: "Creative Design Staff",
+            org: "Mahir Bersuara (@mahir.bersuara)",
+            points: [
+              "Designing visual assets, social media graphics, and campaign materials for a public speaking, communication & personal branding platform.",
+              "Maintaining consistent visual identity and clear, engaging messaging across digital platforms."
+            ]
+          },
+          {
+            period: "Apr 2025 – Apr 2026",
+            role: "Dedicated Teacher, Media Staff & Student Care Staff",
+            org: "Pondok Pesantren At Tadzkir Nur Ghazali, Tangerang",
+            points: [
+              "Taught and mentored students while preparing learning materials, exercises, and evaluations.",
+              "Designed posters, flyers, and promotional visuals for institutional publications.",
+              "Managed photo/video documentation and visual content across educational & religious events.",
+              "Guided student discipline, character growth, and a well-structured environment."
+            ]
+          },
+          {
+            period: "2023 – 2024",
+            role: "Photography & Documentation Staff",
+            org: "Student Organization — Pondok Pesantren Rafah",
+            points: [
+              "Documented campus & institutional events through photography and videography.",
+              "Managed visual archives for media publications and institutional records.",
+              "Assisted in promotional design and event publication assets."
+            ]
+          }
+        ],
+        education: [
+          { period: "2019 – 2025", title: "Junior & Senior High (Muadalah)", institution: "Pondok Pesantren Rafah" },
+          { period: "2013 – 2019", title: "Elementary School", institution: "SD Cinta Kasih Tzu Chi" }
+        ],
+        certifications: [
+          "Basic Scout Leadership Course (Kursus Mahir Dasar / KMD Pramuka)",
+          "Awarded Best Photography & Documentation Staff — OSIS Pondok Pesantren Rafah",
+          "Trilingual Communication: Bahasa Indonesia, English & Arabic"
+        ]
+      },
+      concierge: {
+        eyebrow: "04 / GEMINI API FEATURE",
+        titleStart: "Richard's",
+        titleAccent: "AI Concierge",
+        lead: "Recruiter, founder, or prospective client? Ask my Gemini-powered portfolio advisor anything about design case studies, media & teaching experience, or collaboration availability.",
+        tryAsking: "TRY ASKING:",
+        cardTitle: "Richard's AI Concierge",
+        expandBtn: "Expand Drawer ↗",
+        placeholder: "Ask about works, CV, Adobe skills, or collaboration...",
+        sendBtn: "Send",
+        welcomeMessage:
+          "Welcome! I am the official AI Concierge for Richard Adriel Wong's portfolio. Ask me about his graphic design works (Poster, Branding, Social Media, Print), video editing, leadership & teaching background, or collaboration inquiries.",
+        suggestedPrompts: [
+          "Tell me about Richard's Poster, Branding & Print Design works",
+          "What is Richard's media & organizational experience?",
+          "Which Adobe tools and languages does Richard master?",
+          "Summarize Richard Adriel Wong's profile for a recruiter"
+        ]
+      },
+      footer: {
+        eyebrow: "COLLABORATION & INQUIRIES",
+        titleStart: "Let’s create something",
+        titleAccent: "impactful.",
+        subtext: "If you are interested in my work or have an idea to collaborate together, feel free to reach out directly.",
+        copyHint: "COPY",
+        copiedHint: "COPIED"
+      },
+      videosPage: {
+        eyebrow: "MOTION & VIDEOGRAPHY",
+        titleStart: "Video & Motion",
+        titleAccent: "Showcase",
+        lead: "A dedicated screening room for my Adobe Premiere Pro edits—spanning official event aftermovies, religious & campus documentaries, and night ride cinema.",
+        backBtn: "← Back to Portfolio",
+        filters: [
+          { key: "all", label: "All Videos (4)" },
+          { key: "aftermovie", label: "Event Aftermovie" },
+          { key: "documentary", label: "Event & Campus" },
+          { key: "automotive", label: "Night Ride & Motion" }
+        ],
+        setupBannerTitle: "4 Original Cuts · Adobe Premiere Pro & Color Grading",
+        setupBannerBody:
+          "Click any film below to open the Obsidian Theater Player and watch in full screen with audio.",
+        watchTheater: "Watch Film ▶"
+      },
+      videos: [
+        {
+          id: "pka-official-after-movie",
+          category: "aftermovie",
+          number: "01",
+          title: "PKA Official After Movie",
+          duration: "02:40",
+          tools: "Adobe Premiere Pro · Event Highlight",
+          year: "2025",
+          description:
+            "Official event aftermovie capturing the energy, stage atmosphere, and memorable moments of PKA through rhythmic pacing and color-graded storytelling.",
+          src: "",
+          embedUrl: "https://www.youtube.com/embed/mZfCE2dT9rY?rel=0",
+          poster: "./assets/poster-asli.jpg.jpg"
+        },
+        {
+          id: "idul-adha",
+          category: "documentary",
+          number: "02",
+          title: "Idul Adha",
+          duration: "01:22",
+          tools: "Adobe Premiere Pro · Documentary Cut",
+          year: "2025",
+          description:
+            "Atmospheric visual recap documenting the warmth, togetherness, and sacred moments of Idul Adha celebrations.",
+          src: "",
+          embedUrl: "https://www.youtube.com/embed/SQxCI7CRkKE?rel=0",
+          poster: "./assets/socialmedia-asli.jpg.jpg"
+        },
+        {
+          id: "osis-goes-to-mncu",
+          category: "documentary",
+          number: "03",
+          title: "OSIS Goes To MNCU",
+          duration: "02:46",
+          tools: "Adobe Premiere Pro · Travel & Campus Recap",
+          year: "2025",
+          description:
+            "Dynamic student organization visit recap chronicling the OSIS journey to MNC University with candid storytelling and energetic transitions.",
+          src: "",
+          embedUrl: "https://www.youtube.com/embed/YJJ2GBOwN7w?rel=0",
+          poster: "./assets/content-asli.jpg.jpg"
+        },
+        {
+          id: "znightriders",
+          category: "automotive",
+          number: "04",
+          title: "ZNightRiders",
+          duration: "02:10",
+          tools: "Adobe Premiere Pro · Night Cinema",
+          year: "2025",
+          description:
+            "Moody after-dark riding edit driven by kinetic cuts, nocturnal highlights, and cinematic sound design.",
+          src: "./assets/videos/ZNightRiders.mp4",
+          embedUrl: "",
+          poster: "./assets/poster-asli.jpg.jpg"
+        }
+      ]
+    },
+
+    id: {
+      nav: {
+        tagline: "Desain Visual & Media Kreatif",
+        works: "Karya",
+        capabilities: "Keahlian",
+        journey: "Pengalaman",
+        videos: "Video",
+        concierge: "Asisten AI",
+        availability: "Terbuka untuk Kolaborasi",
+        askAi: "Tanya AI"
+      },
+      hero: {
+        location: "JAKARTA, INDONESIA · SIAP KOLABORASI",
+        headline: ["Mengubah Ide", "Menjadi Cerita", "Visual Bermakna."],
+        subcopy:
+          "Melalui desain grafis, editing foto & video, serta visual storytelling yang terarah, saya menghadirkan karya yang tidak hanya estetik—tetapi menyampaikan pesan dengan jelas, disiplin, dan berdampak.",
+        ctaPrimary: "Jelajahi Portofolio 2026",
+        ctaSecondary: "Tanya AI Concierge Richard",
+        ctaVideos: "Lihat Karya Video →",
+        badgeTag: "RICHARD ADRIEL WONG · 2026",
+        badgeTitle: "Desain Grafis · Foto & Video · Media",
+        stats: [
+          { value: "4", label: "Pilar Karya Utama" },
+          { value: "3", label: "Bahasa (ID · EN · AR)" },
+          { value: "Ps·Lr·Pr", label: "Adobe Creative Suite" },
+          { value: "2026", label: "Edisi Portofolio" }
+        ]
+      },
+      marquee: [
+        "DESAIN GRAFIS",
+        "BRANDING & PACKAGING",
+        "KONTEN MEDIA SOSIAL",
+        "DESAIN POSTER & KEY ART",
+        "DESAIN CETAK EKSKLUSIF",
+        "EDITING VIDEO PREMIERE PRO",
+        "VISUAL STORYTELLING"
+      ],
+      worksSection: {
+        eyebrow: "01 / ARSIP PILIHAN",
+        titleStart: "Portofolio",
+        titleAccent: "Kreatif",
+        filters: [
+          { key: "all", label: "Semua (4)" },
+          { key: "poster", label: "Desain Poster" },
+          { key: "branding", label: "Branding" },
+          { key: "social", label: "Social Media" },
+          { key: "print", label: "Print & Ringkasan" }
+        ],
+        ctaCard: "Lihat Detail Koleksi →",
+        videoBannerTag: "MOTION & VIDEOGRAFI",
+        videoBannerTitle: "Mau Lihat Karya Video & Reels Editing Gua?",
+        videoBannerDesc:
+          "Kunjungi halaman khusus Motion & Video Showcase yang berisi hasil editing Premiere Pro, aftermovie acara, dan social reels.",
+        videoBannerBtn: "Buka Halaman Video →",
+        modalFeaturedLabel: "KARYA UNGGULAN",
+        modalDeliverablesLabel: "CAKUPAN KERJA",
+        modalAskBtn: "✦ Tanya AI Concierge tentang koleksi ini"
+      },
+      works: [
+        {
+          id: "poster-key-art",
+          number: "01",
+          filterKey: "poster",
+          title: "Koleksi Poster & Key Art",
+          category: "Poster Design",
+          year: "2024 – 2026",
+          client: "Acara, Film & Kampanye Alam",
+          image: "./assets/poster-asli.jpg.jpg",
+          aspect: "featured",
+          summary:
+            "Rangkaian poster visual & digital standee mulai dari festival akbar, poster bergaya sinematik, hingga kampanye lingkungan.",
+          metrics: ["Lentera Festival VIXXI", "The Hidden College", "Celebrate the Day of Forest"],
+          deliverables: ["Poster Acara", "Poster Sinematik", "Digital Standee", "Tipografi Editorial"],
+          story:
+            "Koleksi poster ini menampilkan fleksibilitas gaya—dari komposisi multi-subjek penuh energi seperti Lentera Festival VIXXI dan Jejak Juang Persaudaraan, hingga storytelling atmosferik pada The Hidden College, Blessed Friday, Celebrate the Day of Forest (21 March), dan Relax With Nature."
+        },
+        {
+          id: "branding-merchandise",
+          number: "02",
+          filterKey: "branding",
+          title: "Wisuda Angkatan ke-1 & Catfish Gold",
+          category: "Branding Design",
+          year: "2025",
+          client: "Ma'had At-Tadzkir Nur Ghazali & Produk FMCG",
+          image: "./assets/branding-asli.jpg.jpg",
+          aspect: "standard",
+          summary:
+            "Merchandise apresiasi Wisuda Angkatan ke-1 (mug & tote bag, 22 Juni 2025) serta desain kemasan pouch produk Catfish Gold (250g).",
+          metrics: ["Wisuda Angkatan ke-1 (22 Jun 2025)", "Kemasan Catfish Gold 250g", "Tote Bag & Mug Keramik"],
+          deliverables: ["Desain Kemasan", "Arah Visual Merchandise", "Ornamen & Emas", "Mockup Siap Cetak"],
+          story:
+            "Dirancang dengan ketelitian tinggi untuk momen kelulusan Angkatan 2025—menjadi cenderamata yang melambangkan kebersamaan dan perjalanan enam tahun—berdampingan dengan kemasan ritel higienis dan modern untuk Catfish Gold."
+        },
+        {
+          id: "social-media-visuals",
+          number: "03",
+          filterKey: "social",
+          title: "Manajemen Visual @attadzkir.nurghazali",
+          category: "Social Media",
+          year: "2025 – 2026",
+          client: "@attadzkir.nurghazali",
+          image: "./assets/socialmedia-asli.jpg.jpg",
+          aspect: "standard",
+          summary:
+            "Arsitektur feed Instagram yang rapi, visual kampanye hari besar, serta kolase dokumentasi panggung dengan color grading senada.",
+          metrics: ["Selamat Hari Santri Nasional", "Marhaban Ya Ramadan", "Kolase Dokumentasi Panggung"],
+          deliverables: ["Sistem Feed Instagram", "Dokumentasi Acara", "Color Grading Lightroom", "Konten Carousel"],
+          story:
+            "Mengelola komunikasi visual dan dokumentasi Pondok Pesantren At Tadzkir Nur Ghazali—mengubah dokumentasi panggung, upacara, dan momen keagamaan menjadi tampilan Instagram yang konsisten dan menarik perhatian."
+        },
+        {
+          id: "print-vanguard",
+          number: "04",
+          filterKey: "print",
+          title: "The First Dawn & Ringkasan Karya",
+          category: "Print Design & Ringkasan",
+          year: "2025 – 2026",
+          client: "Vanguard Generation & Pilar Portofolio",
+          image: "./assets/content-asli.jpg.jpg",
+          aspect: "featured",
+          summary:
+            "Kartu apresiasi eksklusif hitam-emas 'The First Dawn — Vanguard Generation' beserta ringkasan empat pilar karya portofolio.",
+          metrics: ["Kartu The First Dawn — Vanguard", "Nuansa Hitam & Emas Mewah", "Ringkasan 4 Pilar Karya"],
+          deliverables: ["Desain Kartu Eksklusif", "Ornamen Foil Emas", "Tipografi Klasik", "Persiapan Cetak"],
+          story:
+            "Dibuat sebagai kartu kenang-kenangan eksklusif untuk The First Dawn — Vanguard Generation, memadukan latar hitam pekat dengan ornamen emas elegan dan tipografi klasik untuk kesan mewah yang berkelas."
+        }
+      ],
+      disciplinesSection: {
+        eyebrow: "02 / KEAHLIAN & PERANGKAT",
+        titleStart: "Pilar",
+        titleAccent: "Karya",
+        aside: "Memadukan ketelitian software kreatif Adobe dengan komunikasi yang disiplin, kepemimpinan, dan visual storytelling."
+      },
+      tools: [
+        { code: "Ps", name: "Adobe Photoshop", role: "Poster, Retouching & Cetak" },
+        { code: "Lr", name: "Adobe Lightroom", role: "Color Grading & Fotografi" },
+        { code: "Pr", name: "Adobe Premiere Pro", role: "Editing Video & Reels" },
+        { code: "Cv", name: "Canva", role: "Konten Cepat & Presentasi" }
+      ],
+      disciplines: [
+        {
+          index: "I",
+          title: "Desain Grafis, Poster & Cetak Mewah",
+          subtitle: "Poster acara, kartu undangan/apresiasi eksklusif, tata huruf, dan layout siap cetak.",
+          timeline: "Photoshop · Canva",
+          highlights: [
+            "Komposisi poster festival, film-style, dan kampanye tematik",
+            "Kartu cetak hitam-emas bergaya mewah & apresiasi acara",
+            "Persiapan resolusi tinggi (CMYK) & penyajian mockup profesional"
+          ]
+        },
+        {
+          index: "II",
+          title: "Identitas Brand & Kemasan",
+          subtitle: "Merchandise acara berkesan dan desain kemasan produk komersial yang bersih.",
+          timeline: "Photoshop · Branding",
+          highlights: [
+            "Desain kemasan pouch & hierarki informasi (contoh: Catfish Gold)",
+            "Merchandise wisuda & institusi (tote bag, mug, suvenir)",
+            "Konsistensi logo, warna, dan pesan brand"
+          ]
+        },
+        {
+          index: "III",
+          title: "Media Sosial, Foto & Produksi Video",
+          subtitle: "Dokumentasi acara menyeluruh, color grading, hingga editing video yang memikat.",
+          timeline: "Lightroom · Premiere Pro",
+          highlights: [
+            "Fotografi acara panggung, kegiatan pendidikan & pengelolaan arsip",
+            "Visual kampanye Instagram (Ramadan, Hari Santri, pengumuman)",
+            "Editing video, aftermovie & reels dinamis di Premiere Pro"
+          ]
+        }
+      ],
+      journeySection: {
+        eyebrow: "03 / TENTANG SAYA & REKAM JEJAK",
+        manifesto:
+          "Desain yang hebat lebih dari sekadar estetika—melainkan tentang menciptakan dampak, menyampaikan pesan secara jelas, dan terhubung dengan audiens.",
+        aboutText:
+          "Selamat datang di portofolio kreatif saya, ruang di mana ide diubah menjadi pengalaman visual yang bermakna. Melalui desain, editing, dan kreativitas digital, saya berupaya menghasilkan karya yang tidak hanya sedap dipandang tetapi juga efektif menyampaikan pesan. Saat ini aktif sebagai Staf Creative Design di Mahir Bersuara dan Staf Kementerian Komunikasi Digital & Media Kreatif di MNCU Nation, melengkapi latar belakang kepemimpinan, pengajaran, dan manajemen media.",
+        expHeading: "PENGALAMAN KERJA & ORGANISASI",
+        eduHeading: "RIWAYAT PENDIDIKAN",
+        certHeading: "PENGHARGAAN & SERTIFIKASI",
+        experience: [
+          {
+            period: "Saat Ini",
+            role: "Staf Kementerian Komunikasi Digital & Media Kreatif",
+            org: "MNCU Nation — MNC University (@mncunation)",
+            points: [
+              "Memproduksi aset komunikasi digital, grafis publikasi, dan konten media kreatif untuk kanal resmi kampus.",
+              "Mendukung keterlibatan mahasiswa serta visual storytelling di berbagai program dan publikasi MNCU Nation."
+            ]
+          },
+          {
+            period: "Saat Ini",
+            role: "Staf Creative Design",
+            org: "Mahir Bersuara (@mahir.bersuara)",
+            points: [
+              "Mendesain aset visual, grafis media sosial, dan materi kampanye untuk platform pengembangan public speaking, komunikasi, dan personal branding.",
+              "Menjaga konsistensi identitas visual dan kejelasan pesan brand bagi audiens digital."
+            ]
+          },
+          {
+            period: "Apr 2025 – Apr 2026",
+            role: "Guru Pengabdian, Staf Media Pondok & Staf Pengasuhan Santri",
+            org: "Pondok Pesantren At Tadzkir Nur Ghazali, Tangerang",
+            points: [
+              "Mengajar dan membimbing santri serta menyusun materi, soal latihan, dan evaluasi.",
+              "Mendesain poster, flyer, dan media promosi untuk publikasi kegiatan pondok.",
+              "Mengelola dokumentasi foto/video serta konten visual kegiatan pendidikan dan keagamaan.",
+              "Membina kedisiplinan, karakter, dan menciptakan lingkungan yang tertib dan kondusif."
+            ]
+          },
+          {
+            period: "2023 – 2024",
+            role: "Staf Fotografi dan Dokumentasi",
+            org: "Organisasi Santri Pondok Pesantren Rafah",
+            points: [
+              "Mendokumentasikan berbagai kegiatan pondok dalam format foto dan video.",
+              "Mengelola arsip dokumentasi visual untuk kebutuhan publikasi dan dokumen organisasi.",
+              "Membantu pembuatan media promosi dan desain publikasi acara."
+            ]
+          }
+        ],
+        education: [
+          { period: "2019 – 2025", title: "SMP – SMA (Muadalah)", institution: "Pondok Pesantren Rafah" },
+          { period: "2013 – 2019", title: "Sekolah Dasar", institution: "SD Cinta Kasih Tzu Chi" }
+        ],
+        certifications: [
+          "Kursus Mahir Dasar (KMD) Pramuka",
+          "Penghargaan sebagai Staf Fotografi dan Dokumentasi — Organisasi Santri Pondok Pesantren Rafah",
+          "Kemampuan 3 Bahasa: Bahasa Indonesia, English & Arabic"
+        ]
+      },
+      concierge: {
+        eyebrow: "04 / FITUR GEMINI API",
+        titleStart: "AI Concierge",
+        titleAccent: "Richard",
+        lead: "Recruiter, founder, atau calon klien? Tanya langsung ke asisten AI berbasis Gemini mengenai studi kasus desain, pengalaman media & pengajaran, atau rencana kolaborasi bersama Richard.",
+        tryAsking: "COBA TANYAKAN:",
+        cardTitle: "AI Concierge Richard",
+        expandBtn: "Buka Layar Penuh ↗",
+        placeholder: "Tanya soal karya, CV, skill Adobe, atau kolaborasi...",
+        sendBtn: "Kirim",
+        welcomeMessage:
+          "Halo! Saya AI Concierge resmi untuk portofolio Richard Adriel Wong. Tanyakan apa saja tentang karya desain (Poster, Branding, Social Media, Print), video editing, pengalaman mengajar & media, atau ajakan kolaborasi.",
+        suggestedPrompts: [
+          "Ceritakan karya Poster, Branding & Print Design milik Richard",
+          "Apa pengalaman organisasi, media & mengajar Richard?",
+          "Software Adobe dan bahasa apa saja yang dikuasai Richard?",
+          "Buatkan ringkasan profil Richard untuk recruiter"
+        ]
+      },
+      footer: {
+        eyebrow: "KOLABORASI & KONTAK",
+        titleStart: "Mari wujudkan karya yang",
+        titleAccent: "berkesan.",
+        subtext: "Tertarik dengan karya saya atau punya ide kolaborasi? Silakan hubungi langsung melalui kontak di bawah.",
+        copyHint: "SALIN",
+        copiedHint: "TERSALIN"
+      },
+      videosPage: {
+        eyebrow: "MOTION & VIDEOGRAFI",
+        titleStart: "Galeri Video &",
+        titleAccent: "Motion Reel",
+        lead: "Ruang pemutaran khusus untuk karya editing video Adobe Premiere Pro saya—mulai dari official aftermovie, liputan acara & kampus, hingga video sinematik malam.",
+        backBtn: "← Kembali ke Portofolio",
+        filters: [
+          { key: "all", label: "Semua Video (4)" },
+          { key: "aftermovie", label: "Event Aftermovie" },
+          { key: "documentary", label: "Acara & Kampus" },
+          { key: "automotive", label: "Night Ride & Motion" }
+        ],
+        setupBannerTitle: "4 Karya Video Asli · Adobe Premiere Pro & Color Grading",
+        setupBannerBody:
+          "Klik video mana saja di bawah ini untuk memutarnya di Obsidian Theater Player dengan audio penuh.",
+        watchTheater: "Putar Video ▶"
+      },
+      videos: [
+        {
+          id: "pka-official-after-movie",
+          category: "aftermovie",
+          number: "01",
+          title: "PKA Official After Movie",
+          duration: "02:40",
+          tools: "Adobe Premiere Pro · Event Highlight",
+          year: "2025",
+          description:
+            "Official aftermovie acara PKA yang merangkum energi panggung, atmosfer kegiatan, dan momen berkesan lewat ritme editing serta color grading sinematik.",
+          src: "",
+          embedUrl: "https://www.youtube.com/embed/mZfCE2dT9rY?rel=0",
+          poster: "./assets/poster-asli.jpg.jpg"
+        },
+        {
+          id: "idul-adha",
+          category: "documentary",
+          number: "02",
+          title: "Idul Adha",
+          duration: "01:22",
+          tools: "Adobe Premiere Pro · Dokumentasi",
+          year: "2025",
+          description:
+            "Rekap visual penuh kehangatan yang mendokumentasikan kebersamaan, kekhidmatan, dan momen perayaan Idul Adha.",
+          src: "",
+          embedUrl: "https://www.youtube.com/embed/SQxCI7CRkKE?rel=0",
+          poster: "./assets/socialmedia-asli.jpg.jpg"
+        },
+        {
+          id: "osis-goes-to-mncu",
+          category: "documentary",
+          number: "03",
+          title: "OSIS Goes To MNCU",
+          duration: "02:46",
+          tools: "Adobe Premiere Pro · Liputan Kunjungan",
+          year: "2025",
+          description:
+            "Video rekap perjalanan kunjungan OSIS ke MNC University dengan storytelling dinamis, momen candid, dan transisi energik.",
+          src: "",
+          embedUrl: "https://www.youtube.com/embed/YJJ2GBOwN7w?rel=0",
+          poster: "./assets/content-asli.jpg.jpg"
+        },
+        {
+          id: "znightriders",
+          category: "automotive",
+          number: "04",
+          title: "ZNightRiders",
+          duration: "02:10",
+          tools: "Adobe Premiere Pro · Night Cinema",
+          year: "2025",
+          description:
+            "Edit video night ride bernuansa gelap-sinematik dengan potongan ritmis, sorotan cahaya malam, dan tata suara atmosferik.",
+          src: "./assets/videos/ZNightRiders.mp4",
+          embedUrl: "",
+          poster: "./assets/poster-asli.jpg.jpg"
+        }
+      ]
+    }
+  }
+};

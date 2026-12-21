@@ -1,0 +1,64 @@
+<svg viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="52%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#272017"/>
+      <stop offset="48%" stop-color="#0f1015"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </radialGradient>
+    <linearGradient id="goldSilk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faecc9"/>
+      <stop offset="35%" stop-color="#d6b57c"/>
+      <stop offset="75%" stop-color="#8b6d3f"/>
+      <stop offset="100%" stop-color="#f0dbb1"/>
+    </linearGradient>
+    <linearGradient id="obsidianGlass" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#23252f" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#0a0b0e" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#191612" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="pedestal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0a0a0d"/>
+      <stop offset="50%" stop-color="#1b1c22"/>
+      <stop offset="100%" stop-color="#09090c"/>
+    </linearGradient>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bgGlow)"/>
+
+  <!-- Ambient champagne halo -->
+  <circle cx="400" cy="410" r="210" fill="#d6b57c" opacity="0.08" filter="url(#softBlur)"/>
+
+  <!-- Fine architectural grid lines -->
+  <g stroke="#d6b57c" stroke-opacity="0.12" stroke-width="1">
+    <line x1="400" y1="60" x2="400" y2="860"/>
+    <line x1="120" y1="420" x2="680" y2="420"/>
+    <circle cx="400" cy="420" r="280" stroke-dasharray="3 8"/>
+  </g>
+
+  <!-- Outer kinetic champagne rings -->
+  <ellipse cx="400" cy="420" rx="255" ry="96" transform="rotate(-28 400 420)" stroke="url(#goldSilk)" stroke-width="2" opacity="0.85"/>
+  <ellipse cx="400" cy="420" rx="255" ry="96" transform="rotate(28 400 420)" stroke="url(#goldSilk)" stroke-width="1.2" opacity="0.45"/>
+  <ellipse cx="400" cy="420" rx="190" ry="64" transform="rotate(-10 400 420)" stroke="#f0dbb1" stroke-width="0.9" opacity="0.5"/>
+
+  <!-- Central smoked obsidian monolith -->
+  <g transform="translate(400 420)">
+    <polygon points="0,-190 132,0 0,190 -132,0" fill="url(#obsidianGlass)" stroke="url(#goldSilk)" stroke-width="1.6"/>
+    <polygon points="0,-190 132,0 0,18 -132,0" fill="#ffffff" fill-opacity="0.04"/>
+    <circle cx="0" cy="0" r="68" fill="#090a0d" stroke="url(#goldSilk)" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="46" stroke="#d6b57c" stroke-opacity="0.38" stroke-width="1"/>
+    <circle cx="0" cy="0" r="9" fill="url(#goldSilk)"/>
+  </g>
+
+  <!-- Basalt pedestal -->
+  <path d="M230 740 L570 740 L610 1000 L190 1000 Z" fill="url(#pedestal)"/>
+  <line x1="230" y1="740" x2="570" y2="740" stroke="url(#goldSilk)" stroke-width="1.5" opacity="0.75"/>
+
+  <!-- Subtle corner coordinate marks -->
+  <g fill="#d6b57c" fill-opacity="0.55" font-family="monospace" font-size="13" letter-spacing="3">
+    <text x="54" y="72">ATELIER EDITION // 01</text>
+    <text x="580" y="72">48.8566° N</text>
+  </g>
+</svg>
