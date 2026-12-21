@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
-const MODEL_ID = "gemini-4-hydrogen";
+const PRIMARY_MODEL = "gemini-4-hydrogen";
+const FALLBACK_MODEL = "gemini-3.5-flash-lite";
 
 /**
  * Builds the interaction-scoped system instruction grounded in the portfolio's
@@ -42,46 +43,60 @@ export async function askPortfolioConcierge({
 
   const startedAt = Date.now();
   const client = new GoogleGenAI({ apiKey });
+  const systemInstruction = buildConciergeSystemInstruction(portfolioContext);
 
-  const params = {
-    model: MODEL_ID,
-    input: message,
-    system_instruction: buildConciergeSystemInstruction(portfolioContext),
-    generation_config: {
-      temperature: 0.6,
-      thinking_level: "low",
-      max_output_tokens: 1024
+  const attemptModel = async (modelId, thinkingLevel, timeoutMs) => {
+    const params = {
+      model: modelId,
+      input: message,
+      system_instruction: systemInstruction,
+      generation_config: {
+        temperature: 0.6,
+        thinking_level: thinkingLevel,
+        max_output_tokens: 1024
+      }
+    };
+    if (previousInteractionId && modelId === PRIMARY_MODEL) {
+      params.previous_interaction_id = previousInteractionId;
     }
+    console.log("[concierge] Calling interactions.create", {
+      model: modelId,
+      thinkingLevel,
+      hasPrev: Boolean(params.previous_interaction_id),
+      msgLen: message.length,
+      ctxLen: portfolioContext ? JSON.stringify(portfolioContext).length : 0
+    });
+    const interaction = await client.interactions.create(params, {
+      timeout_ms: timeoutMs,
+      maxRetries: 0,
+      automatic_continuation: false
+    });
+    console.log("[concierge] Success", {
+      model: modelId,
+      ms: Date.now() - startedAt,
+      id: interaction.id,
+      status: interaction.status
+    });
+    return {
+      reply: interaction.output_text ?? "",
+      interactionId: interaction.id,
+      model: modelId
+    };
   };
 
-  if (previousInteractionId) {
-    params.previous_interaction_id = previousInteractionId;
+  try {
+    return await attemptModel(PRIMARY_MODEL, "low", 11000);
+  } catch (primaryErr) {
+    console.warn("[concierge] Primary model failed, trying fallback", {
+      name: primaryErr?.name,
+      status: primaryErr?.status,
+      message: primaryErr?.message
+    });
+    if (primaryErr?.status === 400 || primaryErr?.status === 401 || primaryErr?.status === 403) {
+      throw primaryErr;
+    }
+    return await attemptModel(FALLBACK_MODEL, "minimal", 11000);
   }
-
-  console.log("[concierge] Calling interactions.create", {
-    model: MODEL_ID,
-    hasPrev: Boolean(previousInteractionId),
-    msgLen: message.length,
-    ctxLen: portfolioContext ? JSON.stringify(portfolioContext).length : 0
-  });
-
-  const interaction = await client.interactions.create(params, {
-    timeout_ms: 18000,
-    maxRetries: 0,
-    automatic_continuation: false
-  });
-
-  console.log("[concierge] Success", {
-    ms: Date.now() - startedAt,
-    id: interaction.id,
-    status: interaction.status
-  });
-
-  return {
-    reply: interaction.output_text ?? "",
-    interactionId: interaction.id,
-    model: MODEL_ID
-  };
 }
 
 /**
