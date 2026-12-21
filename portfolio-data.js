@@ -16,8 +16,6 @@ window.PORTFOLIO_DATA = {
     instagramUrl: "https://instagram.com/richrd.ad",
     archiveInstagramHandle: "@retentionrd_",
     archiveInstagramUrl: "https://www.instagram.com/retentionrd_/",
-    galleryDriveUrl: "https://drive.google.com/drive/folders/1l_EB3KobYxSqQtlgDFpApRQGDsUf3XJz?usp=sharing",
-    galleryDriveFolderId: "1l_EB3KobYxSqQtlgDFpApRQGDsUf3XJz",
     heroPortrait: "./assets/Foto-Richard.%20JPG.jpg",
     socials: [
       { label: "Instagram (@richrd.ad)", href: "https://instagram.com/richrd.ad" },
@@ -28,25 +26,25 @@ window.PORTFOLIO_DATA = {
   },
 
   galleryItems: [
-    { id: "1GYa9xdmrRZpUQtehDh4sxp7EuQrogBox", title: "2", filename: "2.jpg", type: "photo", date: "Sep 21" },
-    { id: "19tVUjxLclqadiLz_bU9_Vu8t8u-W0C91", title: "Artboard 1", filename: "Artboard 1.jpg", type: "photo", date: "Nov 15" },
-    { id: "1i4x8vdRI8CzpfsedUbn7vmzWyNEvF1Qb", title: "Artboard 2", filename: "Artboard 2.png", type: "photo", date: "Nov 15" },
-    { id: "1WHMFX2pIyM_6QlfSwGmcx1oHiHkqFTcB", title: "Chell Gabut", filename: "Chell gabut.jpg", type: "photo", date: "Oct 5" },
-    { id: "1Zk25yiWGsBqJ_ZOxldPIbccdXtOBLH-Z", title: "Chell", filename: "Chell.jpg", type: "photo", date: "Sep 23" },
-    { id: "1_SJ2H3Wyz9aKZ_Y2gUJnqRGjWdk1sBje", title: "Gradient", filename: "Gradient.jpg", type: "photo", date: "Oct 4" },
-    { id: "14jVl9biBUARqQle9jtJ2055r5lwS3jr1", title: "IMG 4306 (JPG)", filename: "IMG_4306.jpg", type: "photo", date: "Dec 8" },
-    { id: "1xQajeSfA11mfApCmS0u1znEG8XdHhvxk", title: "IMG 4306 (PNG)", filename: "IMG_4306.PNG", type: "photo", date: "Dec 8" },
-    { id: "1Vqnr-KD_gLVosL7B53OcOnJQ3h8psSy8", title: "IMG 4307 (JPG)", filename: "IMG_4307.jpg", type: "photo", date: "Dec 8" },
-    { id: "1jfWYIxyYQcycbvhrXz9lMmN4fEuPiXdy", title: "IMG 4307 (PNG)", filename: "IMG_4307.PNG", type: "photo", date: "Dec 8" },
-    { id: "1KQCupsHA2p3ZM2VySbYQA3hwH8jLseP2", title: "Nancy", filename: "Nancy.jpg", type: "photo", date: "Oct 8" },
-    { id: "131vSTvEFAfKDXAaUc3obfTYXHarbPMsu", title: "Nancyy", filename: "Nancyy.jpg", type: "photo", date: "Oct 8" },
-    { id: "1BeOhyMJCBeCP-7dcBKRLVE2mG5j1gHjy", title: "Poster 1 Stdm", filename: "Poster 1 Stdm-Recovered.jpg", type: "photo", date: "Oct 3" },
-    { id: "1YTp69VmsGPS-HUiyJWKCBmmWNoCFgW90", title: "Ray 1", filename: "Ray 1.png", type: "photo", date: "Dec 5" },
-    { id: "13l1VVC3su8reW89CUvutmc0znZz2UnKS", title: "Ray 2", filename: "Ray 2.png", type: "photo", date: "Dec 5" },
-    { id: "1VLofS_lwUJbbur6klxlPd8wRIpiRVwy2", title: "Ray", filename: "Ray.png", type: "photo", date: "Dec 5" },
-    { id: "1yicUmy5hRSPNwDmxkc42NNfWfuMwTERH", title: "Shelby", filename: "Shelby.jpg", type: "photo", date: "Oct 5" },
-    { id: "1lpoed35nK8MgCcAgfkBVLYsIosvJKnTn", title: "Landscape + Sound", filename: "Landscape + Sound.mp4", type: "video", date: "Sep 18" },
-    { id: "1gKM2as-Kkk9PdWeldlnXhoutJqehHzm7", title: "Portrait + Sound", filename: "Portrait + Sound.mp4", type: "video", date: "Sep 18" }
+    { id: "1GYa9xdmrRZpUQtehDh4sxp7EuQrogBox", type: "photo" },
+    { id: "19tVUjxLclqadiLz_bU9_Vu8t8u-W0C91", type: "photo" },
+    { id: "1i4x8vdRI8CzpfsedUbn7vmzWyNEvF1Qb", type: "photo" },
+    { id: "1WHMFX2pIyM_6QlfSwGmcx1oHiHkqFTcB", type: "photo" },
+    { id: "1Zk25yiWGsBqJ_ZOxldPIbccdXtOBLH-Z", type: "photo" },
+    { id: "1_SJ2H3Wyz9aKZ_Y2gUJnqRGjWdk1sBje", type: "photo" },
+    { id: "14jVl9biBUARqQle9jtJ2055r5lwS3jr1", type: "photo" },
+    { id: "1xQajeSfA11mfApCmS0u1znEG8XdHhvxk", type: "photo" },
+    { id: "1Vqnr-KD_gLVosL7B53OcOnJQ3h8psSy8", type: "photo" },
+    { id: "1jfWYIxyYQcycbvhrXz9lMmN4fEuPiXdy", type: "photo" },
+    { id: "1KQCupsHA2p3ZM2VySbYQA3hwH8jLseP2", type: "photo" },
+    { id: "131vSTvEFAfKDXAaUc3obfTYXHarbPMsu", type: "photo" },
+    { id: "1BeOhyMJCBeCP-7dcBKRLVE2mG5j1gHjy", type: "photo" },
+    { id: "1YTp69VmsGPS-HUiyJWKCBmmWNoCFgW90", type: "photo" },
+    { id: "13l1VVC3su8reW89CUvutmc0znZz2UnKS", type: "photo" },
+    { id: "1VLofS_lwUJbbur6klxlPd8wRIpiRVwy2", type: "photo" },
+    { id: "1yicUmy5hRSPNwDmxkc42NNfWfuMwTERH", type: "photo" },
+    { id: "1lpoed35nK8MgCcAgfkBVLYsIosvJKnTn", type: "video" },
+    { id: "1gKM2as-Kkk9PdWeldlnXhoutJqehHzm7", type: "video" }
   ],
 
   i18n: {
@@ -103,7 +101,7 @@ window.PORTFOLIO_DATA = {
         videoBannerTag: "MOTION & GALLERY",
         videoBannerTitle: "Explore Video Edits & Photo Gallery",
         videoBannerDesc:
-          "Watch Premiere Pro event aftermovies and documentary cuts, or browse my visual archive and photography gallery curated from Google Drive.",
+          "Watch Premiere Pro event aftermovies and documentary cuts, or browse my curated visual archive and photography gallery.",
         videoBannerBtn: "Open Videos Page →",
         galleryBannerBtn: "Open Gallery →",
         modalFeaturedLabel: "FEATURED WORKS",
@@ -331,26 +329,17 @@ window.PORTFOLIO_DATA = {
         watchTheater: "Watch Film ▶"
       },
       galleryPage: {
-        eyebrow: "VISUAL ARCHIVE · GOOGLE DRIVE",
+        eyebrow: "VISUAL ARCHIVE",
         titleStart: "Photo & Visual",
         titleAccent: "Gallery",
-        lead: "A curated gallery of design explorations, portraits, posters, and sound-synced clips pulled directly from my Google Drive archive—plus more snapshots on @retentionrd_.",
+        lead: "A curated collection of portraits, visual experiments, posters, and short clips—plus more snapshots on @retentionrd_.",
         backBtn: "← Back to Portfolio",
-        openDriveBtn: "Open Drive Folder ↗",
         openArchiveBtn: "IG Archive · @retentionrd_ ↗",
-        viewGridLabel: "Curated Grid",
-        viewDriveLabel: "Live Drive View",
         filters: [
           { key: "all", label: "All (19)" },
           { key: "photo", label: "Photos & Art (17)" },
           { key: "video", label: "Clips (2)" }
-        ],
-        bannerTitle: "19 Archive Items · Connected to Google Drive",
-        bannerBody:
-          "Click any image or clip to view it in full resolution. Switch to Live Drive View to browse newly uploaded files directly inside the folder.",
-        openOriginalBtn: "Open Original in Drive ↗",
-        photoTag: "PHOTO / ART",
-        videoTag: "MOTION CLIP"
+        ]
       },
       videos: [
         {
@@ -451,7 +440,7 @@ window.PORTFOLIO_DATA = {
         videoBannerTag: "MOTION & GALERI",
         videoBannerTitle: "Mau Lihat Karya Video & Galeri Foto?",
         videoBannerDesc:
-          "Tonton hasil editing Premiere Pro & aftermovie acara, atau jelajahi galeri foto serta arsip visual pilihan langsung dari Google Drive.",
+          "Tonton hasil editing Premiere Pro & aftermovie acara, atau jelajahi galeri foto dan arsip visual pilihan saya.",
         videoBannerBtn: "Buka Halaman Video →",
         galleryBannerBtn: "Buka Galeri Foto →",
         modalFeaturedLabel: "KARYA UNGGULAN",
@@ -679,26 +668,17 @@ window.PORTFOLIO_DATA = {
         watchTheater: "Putar Video ▶"
       },
       galleryPage: {
-        eyebrow: "ARSIP VISUAL · GOOGLE DRIVE",
+        eyebrow: "ARSIP VISUAL",
         titleStart: "Galeri Foto &",
         titleAccent: "Karya Visual",
-        lead: "Koleksi eksplorasi desain, potret, poster, dan klip pendek yang langsung terhubung dari folder Google Drive saya—cek juga arsip lainnya di @retentionrd_.",
+        lead: "Koleksi potret, eksplorasi desain, poster, dan klip pendek pilihan—cek juga arsip lainnya di @retentionrd_.",
         backBtn: "← Kembali ke Portofolio",
-        openDriveBtn: "Buka Folder Drive ↗",
         openArchiveBtn: "IG Archive · @retentionrd_ ↗",
-        viewGridLabel: "Grid Galeri",
-        viewDriveLabel: "Tampilan Drive Live",
         filters: [
           { key: "all", label: "Semua (19)" },
           { key: "photo", label: "Foto & Art (17)" },
           { key: "video", label: "Klip Video (2)" }
-        ],
-        bannerTitle: "19 File Arsip · Terhubung ke Google Drive",
-        bannerBody:
-          "Klik foto atau klip untuk melihat ukuran penuh. Pindah ke Tampilan Drive Live untuk langsung melihat file terbaru di dalam folder.",
-        openOriginalBtn: "Buka Asli di Drive ↗",
-        photoTag: "FOTO / ART",
-        videoTag: "KLIP MOTION"
+        ]
       },
       videos: [
         {

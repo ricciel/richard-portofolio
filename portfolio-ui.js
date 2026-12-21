@@ -29,7 +29,6 @@
   let currentWorkFilter = "all";
   let currentVideoFilter = "all";
   let currentGalleryFilter = "all";
-  let currentGalleryView = "grid";
   let activeGalleryIndex = -1;
   let activeCaseWork = null;
 
@@ -471,7 +470,7 @@
   });
 
   // =========================================================================
-  // DEDICATED GOOGLE DRIVE GALLERY PAGE & LIGHTBOX
+  // DEDICATED PURE VISUAL GALLERY PAGE & LIGHTBOX
   // =========================================================================
   function getFilteredGalleryItems() {
     const items = data.galleryItems || [];
@@ -479,15 +478,11 @@
     return items.filter((item) => item.type === currentGalleryFilter);
   }
 
-  function driveThumbUrl(id, size = "w800") {
+  function mediaThumbUrl(id, size = "w800") {
     return `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=${size}`;
   }
 
-  function driveViewUrl(id) {
-    return `https://drive.google.com/file/d/${encodeURIComponent(id)}/view?usp=sharing`;
-  }
-
-  function drivePreviewUrl(id) {
+  function mediaPreviewUrl(id) {
     return `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
   }
 
@@ -497,21 +492,13 @@
 
     setText("backToPortfolioBtn", gp.backBtn);
     setText("galleryArchiveIgBtn", gp.openArchiveBtn);
-    setText("galleryOpenDriveBtn", gp.openDriveBtn);
     setText("galleryEyebrow", gp.eyebrow);
     const gTitle = document.getElementById("galleryTitle");
     if (gTitle) {
       gTitle.innerHTML = `${escapeHtml(gp.titleStart)} <em class="gold-italic">${escapeHtml(gp.titleAccent)}</em>`;
     }
     setText("galleryLead", gp.lead);
-    setText("galleryBannerTitle", gp.bannerTitle);
-    setText("galleryBannerBody", gp.bannerBody);
-    setText("viewGridBtn", gp.viewGridLabel);
-    setText("viewDriveBtn", gp.viewDriveLabel);
-    setText("lightboxDriveLink", gp.openOriginalBtn);
 
-    const driveBtn = document.getElementById("galleryOpenDriveBtn");
-    if (driveBtn && data.brand.galleryDriveUrl) driveBtn.href = data.brand.galleryDriveUrl;
     const archBtn = document.getElementById("galleryArchiveIgBtn");
     if (archBtn && data.brand.archiveInstagramUrl) archBtn.href = data.brand.archiveInstagramUrl;
 
@@ -526,7 +513,7 @@
       gFilterBar.querySelectorAll(".filter-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
           currentGalleryFilter = pill.dataset.gfilter || "all";
-          renderGalleryCards(langData);
+          renderGalleryCards();
           gFilterBar.querySelectorAll(".filter-pill").forEach((p) => {
             p.classList.toggle("active", p.dataset.gfilter === currentGalleryFilter);
           });
@@ -534,58 +521,26 @@
       });
     }
 
-    const viewGridBtn = document.getElementById("viewGridBtn");
-    const viewDriveBtn = document.getElementById("viewDriveBtn");
-    const gridEl = document.getElementById("galleryGrid");
-    const driveWrap = document.getElementById("galleryDriveEmbed");
-    const driveFrame = document.getElementById("driveEmbedFrame");
-
-    const applyView = (view) => {
-      currentGalleryView = view;
-      viewGridBtn?.classList.toggle("active", view === "grid");
-      viewDriveBtn?.classList.toggle("active", view === "drive");
-      if (gridEl) gridEl.hidden = view !== "grid";
-      if (gFilterBar) gFilterBar.style.visibility = view === "grid" ? "visible" : "hidden";
-      if (driveWrap) {
-        driveWrap.hidden = view !== "drive";
-        if (view === "drive" && driveFrame && !driveFrame.src) {
-          driveFrame.src = `https://drive.google.com/embeddedfolderview?id=${data.brand.galleryDriveFolderId}#grid`;
-        }
-      }
-    };
-
-    if (viewGridBtn) viewGridBtn.onclick = () => applyView("grid");
-    if (viewDriveBtn) viewDriveBtn.onclick = () => applyView("drive");
-
-    renderGalleryCards(langData);
-    applyView(currentGalleryView);
+    renderGalleryCards();
   }
 
-  function renderGalleryCards(langData) {
+  function renderGalleryCards() {
     const grid = document.getElementById("galleryGrid");
     if (!grid) return;
-    const gp = langData.galleryPage;
     const list = getFilteredGalleryItems();
 
     grid.innerHTML = list
       .map((item, idx) => {
         const isVideo = item.type === "video";
         return `
-        <article class="gallery-card" data-gindex="${idx}" tabindex="0" role="button" aria-label="${escapeHtml(item.title)}">
+        <article class="gallery-card" data-gindex="${idx}" tabindex="0" role="button" aria-label="${isVideo ? "Video clip" : "Photo"} ${idx + 1}">
           <div class="gallery-thumb-wrap">
-            <img src="${driveThumbUrl(item.id, "w800")}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            <img src="${mediaThumbUrl(item.id, "w800")}" alt="Gallery item ${idx + 1}" loading="lazy" />
             ${
               isVideo
                 ? `<div class="video-play-overlay"><span class="play-disc" aria-hidden="true">▶</span></div>`
-                : `<div class="gallery-hover-veil"><span class="mono-tag">VIEW ↗</span></div>`
+                : `<div class="gallery-hover-veil"></div>`
             }
-          </div>
-          <div class="gallery-card-meta">
-            <div>
-              <span class="mono-tag gold-text">${escapeHtml(isVideo ? gp.videoTag : gp.photoTag)}</span>
-              <h3>${escapeHtml(item.title)}</h3>
-            </div>
-            <span class="mono-tag gallery-date">${escapeHtml(item.date)}</span>
           </div>
         </article>`;
       })
@@ -610,26 +565,20 @@
     if (!lightboxModal || !list.length) return;
     activeGalleryIndex = (index + list.length) % list.length;
     const item = list[activeGalleryIndex];
-    const gp = t().galleryPage;
     const stage = document.getElementById("lightboxStage");
 
     if (stage) {
       if (item.type === "video") {
-        stage.innerHTML = `<iframe src="${drivePreviewUrl(item.id)}" title="${escapeHtml(item.title)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        stage.innerHTML = `<iframe src="${mediaPreviewUrl(item.id)}" title="Gallery Clip" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
       } else {
-        stage.innerHTML = `<img src="${driveThumbUrl(item.id, "w1600")}" alt="${escapeHtml(item.title)}" />`;
+        stage.innerHTML = `<img src="${mediaThumbUrl(item.id, "w1600")}" alt="Gallery photo ${activeGalleryIndex + 1}" />`;
       }
     }
 
     setText(
       "lightboxMeta",
-      `${String(activeGalleryIndex + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")} · ${item.type === "video" ? gp.videoTag : gp.photoTag}`
+      `${String(activeGalleryIndex + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`
     );
-    setText("lightboxDate", item.date);
-    setText("lightboxTitle", item.title);
-    setText("lightboxFilename", item.filename);
-    const link = document.getElementById("lightboxDriveLink");
-    if (link) link.href = driveViewUrl(item.id);
 
     lightboxModal.classList.add("open");
     lightboxModal.setAttribute("aria-hidden", "false");
@@ -880,8 +829,8 @@
 
     if (q.includes("video") || q.includes("premiere") || q.includes("reel") || q.includes("pka") || q.includes("mncu")) {
       return isIndo
-        ? `Karya video Premiere Pro Richard ada di halaman khusus Videos: "PKA Official After Movie" (02:40), "Idul Adha" (01:22), dan "OSIS Goes To MNCU" (02:46). Ada juga Galeri Foto & Arsip Google Drive di halaman Gallery serta IG Archive @retentionrd_.`
-        : `Richard's Premiere Pro cuts on the Videos page include "PKA Official After Movie" (02:40), "Idul Adha" (01:22), and "OSIS Goes To MNCU" (02:46). You can also explore his Google Drive photo archive on the Gallery page and @retentionrd_ on Instagram.`;
+        ? `Karya video Premiere Pro Richard ada di halaman khusus Videos: "PKA Official After Movie" (02:40), "Idul Adha" (01:22), dan "OSIS Goes To MNCU" (02:46). Ada juga halaman Gallery berisi kumpulan foto & visual pilihan serta IG Archive @retentionrd_.`
+        : `Richard's Premiere Pro cuts on the Videos page include "PKA Official After Movie" (02:40), "Idul Adha" (01:22), and "OSIS Goes To MNCU" (02:46). You can also explore his curated photo gallery on the Gallery page and @retentionrd_ on Instagram.`;
     }
 
     return isIndo
