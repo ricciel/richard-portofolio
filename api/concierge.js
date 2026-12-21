@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
-const PRIMARY_MODEL = "gemini-4-hydrogen";
-const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const PRIMARY_MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_MODEL = "gemini-4-hydrogen";
 
 /**
  * Builds the interaction-scoped system instruction grounded in the portfolio's
@@ -10,7 +10,7 @@ const FALLBACK_MODEL = "gemini-3.5-flash-lite";
 export function buildConciergeSystemInstruction(portfolioContext) {
   const contextJson = portfolioContext
     ? JSON.stringify(portfolioContext)
-    : "Creative & Design Portfolio (Brand Architecture, Luxury UI/UX, Design Systems).";
+    : "Graphic Design, Poster Key Art, Branding & Packaging, Social Media Campaigns, Luxury Print Design, Photo & Video Editing (Adobe Premiere Pro). Active roles: Staff at Ministry of Digital Communication & Creative Media (MNCU Nation, @mncunation) and Creative Design Staff at Mahir Bersuara (@mahir.bersuara). Instagram archive: @retentionrd_.";
 
   return [
     "You are the official AI Portfolio Concierge representing Richard Adriel Wong, a Graphic Designer, Visual Storyteller, and Media Specialist based in Jakarta, Indonesia.",
@@ -85,7 +85,7 @@ export async function askPortfolioConcierge({
   };
 
   try {
-    return await attemptModel(PRIMARY_MODEL, "low", 11000);
+    return await attemptModel(PRIMARY_MODEL, "minimal", 12000);
   } catch (primaryErr) {
     console.warn("[concierge] Primary model failed, trying fallback", {
       name: primaryErr?.name,
@@ -95,7 +95,7 @@ export async function askPortfolioConcierge({
     if (primaryErr?.status === 400 || primaryErr?.status === 401 || primaryErr?.status === 403) {
       throw primaryErr;
     }
-    return await attemptModel(FALLBACK_MODEL, "minimal", 11000);
+    return await attemptModel(FALLBACK_MODEL, "low", 14000);
   }
 }
 

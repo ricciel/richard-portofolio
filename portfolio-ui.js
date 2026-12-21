@@ -779,6 +779,7 @@
   // =========================================================================
   const conciergeState = {
     interactionId: null,
+    activeModel: "Gemini AI",
     tempApiKey: "",
     mode: "checking",
     messages: [{ role: "assistant", text: t().concierge.welcomeMessage }],
@@ -794,7 +795,7 @@
   function updateModeBadges() {
     const label =
       conciergeState.mode === "live"
-        ? "Live · Gemini 4 Hydrogen"
+        ? `Live · ${conciergeState.activeModel || "Gemini AI"}`
         : conciergeState.mode === "byok"
           ? "Preview Key · Gemini 4 Hydrogen"
           : currentLang === "id"
@@ -952,6 +953,15 @@
         if (!res.ok) throw new Error(`Server returned ${res.status}`);
         const json = await res.json();
         conciergeState.interactionId = json.interactionId || conciergeState.interactionId;
+        if (json.model) {
+          conciergeState.activeModel =
+            json.model === "gemini-3.5-flash-lite"
+              ? "Gemini 3.5 Flash-Lite"
+              : json.model === "gemini-4-hydrogen"
+                ? "Gemini 4 Hydrogen"
+                : json.model;
+          updateModeBadges();
+        }
         reply = json.reply;
       } else {
         await new Promise((r) => setTimeout(r, 360));
