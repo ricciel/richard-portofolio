@@ -28,6 +28,9 @@
   let currentLang = detectInitialLanguage();
   let currentWorkFilter = "all";
   let currentVideoFilter = "all";
+  let currentGalleryFilter = "all";
+  let currentGalleryView = "grid";
+  let activeGalleryIndex = -1;
   let activeCaseWork = null;
 
   const t = () => data.i18n[currentLang] || data.i18n.en;
@@ -75,6 +78,11 @@
       igBtn.href = data.brand.instagramUrl;
       igBtn.innerHTML = `<span>Instagram · ${escapeHtml(data.brand.instagramHandle)}</span>`;
     }
+    const igArchiveBtn = document.getElementById("igArchiveBtn");
+    if (igArchiveBtn && data.brand.archiveInstagramUrl) {
+      igArchiveBtn.href = data.brand.archiveInstagramUrl;
+      igArchiveBtn.innerHTML = `<span>IG Archive · ${escapeHtml(data.brand.archiveInstagramHandle)}</span>`;
+    }
 
     const footerSocials = document.getElementById("footerSocials");
     if (footerSocials) {
@@ -100,6 +108,8 @@
       renderHomePage(langData);
     } else if (pageType === "videos") {
       renderVideosPage(langData);
+    } else if (pageType === "gallery") {
+      renderGalleryPage(langData);
     }
 
     // If user hasn't sent messages yet, update welcome greeting to active language
@@ -182,6 +192,7 @@
     setText("videoBannerTitle", langData.worksSection.videoBannerTitle);
     setText("videoBannerDesc", langData.worksSection.videoBannerDesc);
     setText("videoBannerBtn", langData.worksSection.videoBannerBtn);
+    setText("galleryBannerBtn", langData.worksSection.galleryBannerBtn);
     setText("modalFeaturedLabel", langData.worksSection.modalFeaturedLabel);
     setText("modalDeliverablesLabel", langData.worksSection.modalDeliverablesLabel);
     setText("askAboutCaseBtn", langData.worksSection.modalAskBtn);
@@ -460,6 +471,193 @@
   });
 
   // =========================================================================
+  // DEDICATED GOOGLE DRIVE GALLERY PAGE & LIGHTBOX
+  // =========================================================================
+  function getFilteredGalleryItems() {
+    const items = data.galleryItems || [];
+    if (currentGalleryFilter === "all") return items;
+    return items.filter((item) => item.type === currentGalleryFilter);
+  }
+
+  function driveThumbUrl(id, size = "w800") {
+    return `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=${size}`;
+  }
+
+  function driveViewUrl(id) {
+    return `https://drive.google.com/file/d/${encodeURIComponent(id)}/view?usp=sharing`;
+  }
+
+  function drivePreviewUrl(id) {
+    return `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+  }
+
+  function renderGalleryPage(langData) {
+    const gp = langData.galleryPage;
+    if (!gp) return;
+
+    setText("backToPortfolioBtn", gp.backBtn);
+    setText("galleryArchiveIgBtn", gp.openArchiveBtn);
+    setText("galleryOpenDriveBtn", gp.openDriveBtn);
+    setText("galleryEyebrow", gp.eyebrow);
+    const gTitle = document.getElementById("galleryTitle");
+    if (gTitle) {
+      gTitle.innerHTML = `${escapeHtml(gp.titleStart)} <em class="gold-italic">${escapeHtml(gp.titleAccent)}</em>`;
+    }
+    setText("galleryLead", gp.lead);
+    setText("galleryBannerTitle", gp.bannerTitle);
+    setText("galleryBannerBody", gp.bannerBody);
+    setText("viewGridBtn", gp.viewGridLabel);
+    setText("viewDriveBtn", gp.viewDriveLabel);
+    setText("lightboxDriveLink", gp.openOriginalBtn);
+
+    const driveBtn = document.getElementById("galleryOpenDriveBtn");
+    if (driveBtn && data.brand.galleryDriveUrl) driveBtn.href = data.brand.galleryDriveUrl;
+    const archBtn = document.getElementById("galleryArchiveIgBtn");
+    if (archBtn && data.brand.archiveInstagramUrl) archBtn.href = data.brand.archiveInstagramUrl;
+
+    const gFilterBar = document.getElementById("galleryFilterBar");
+    if (gFilterBar) {
+      gFilterBar.innerHTML = gp.filters
+        .map(
+          (f) =>
+            `<button type="button" class="filter-pill ${f.key === currentGalleryFilter ? "active" : ""}" data-gfilter="${f.key}">${escapeHtml(f.label)}</button>`
+        )
+        .join("");
+      gFilterBar.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          currentGalleryFilter = pill.dataset.gfilter || "all";
+          renderGalleryCards(langData);
+          gFilterBar.querySelectorAll(".filter-pill").forEach((p) => {
+            p.classList.toggle("active", p.dataset.gfilter === currentGalleryFilter);
+          });
+        });
+      });
+    }
+
+    const viewGridBtn = document.getElementById("viewGridBtn");
+    const viewDriveBtn = document.getElementById("viewDriveBtn");
+    const gridEl = document.getElementById("galleryGrid");
+    const driveWrap = document.getElementById("galleryDriveEmbed");
+    const driveFrame = document.getElementById("driveEmbedFrame");
+
+    const applyView = (view) => {
+      currentGalleryView = view;
+      viewGridBtn?.classList.toggle("active", view === "grid");
+      viewDriveBtn?.classList.toggle("active", view === "drive");
+      if (gridEl) gridEl.hidden = view !== "grid";
+      if (gFilterBar) gFilterBar.style.visibility = view === "grid" ? "visible" : "hidden";
+      if (driveWrap) {
+        driveWrap.hidden = view !== "drive";
+        if (view === "drive" && driveFrame && !driveFrame.src) {
+          driveFrame.src = `https://drive.google.com/embeddedfolderview?id=${data.brand.galleryDriveFolderId}#grid`;
+        }
+      }
+    };
+
+    if (viewGridBtn) viewGridBtn.onclick = () => applyView("grid");
+    if (viewDriveBtn) viewDriveBtn.onclick = () => applyView("drive");
+
+    renderGalleryCards(langData);
+    applyView(currentGalleryView);
+  }
+
+  function renderGalleryCards(langData) {
+    const grid = document.getElementById("galleryGrid");
+    if (!grid) return;
+    const gp = langData.galleryPage;
+    const list = getFilteredGalleryItems();
+
+    grid.innerHTML = list
+      .map((item, idx) => {
+        const isVideo = item.type === "video";
+        return `
+        <article class="gallery-card" data-gindex="${idx}" tabindex="0" role="button" aria-label="${escapeHtml(item.title)}">
+          <div class="gallery-thumb-wrap">
+            <img src="${driveThumbUrl(item.id, "w800")}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            ${
+              isVideo
+                ? `<div class="video-play-overlay"><span class="play-disc" aria-hidden="true">▶</span></div>`
+                : `<div class="gallery-hover-veil"><span class="mono-tag">VIEW ↗</span></div>`
+            }
+          </div>
+          <div class="gallery-card-meta">
+            <div>
+              <span class="mono-tag gold-text">${escapeHtml(isVideo ? gp.videoTag : gp.photoTag)}</span>
+              <h3>${escapeHtml(item.title)}</h3>
+            </div>
+            <span class="mono-tag gallery-date">${escapeHtml(item.date)}</span>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    grid.querySelectorAll(".gallery-card").forEach((card) => {
+      const idx = Number(card.dataset.gindex);
+      const open = () => openGalleryLightbox(idx);
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  const lightboxModal = document.getElementById("galleryLightbox");
+  function openGalleryLightbox(index) {
+    const list = getFilteredGalleryItems();
+    if (!lightboxModal || !list.length) return;
+    activeGalleryIndex = (index + list.length) % list.length;
+    const item = list[activeGalleryIndex];
+    const gp = t().galleryPage;
+    const stage = document.getElementById("lightboxStage");
+
+    if (stage) {
+      if (item.type === "video") {
+        stage.innerHTML = `<iframe src="${drivePreviewUrl(item.id)}" title="${escapeHtml(item.title)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      } else {
+        stage.innerHTML = `<img src="${driveThumbUrl(item.id, "w1600")}" alt="${escapeHtml(item.title)}" />`;
+      }
+    }
+
+    setText(
+      "lightboxMeta",
+      `${String(activeGalleryIndex + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")} · ${item.type === "video" ? gp.videoTag : gp.photoTag}`
+    );
+    setText("lightboxDate", item.date);
+    setText("lightboxTitle", item.title);
+    setText("lightboxFilename", item.filename);
+    const link = document.getElementById("lightboxDriveLink");
+    if (link) link.href = driveViewUrl(item.id);
+
+    lightboxModal.classList.add("open");
+    lightboxModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeGalleryLightbox() {
+    if (!lightboxModal) return;
+    const stage = document.getElementById("lightboxStage");
+    if (stage) stage.innerHTML = "";
+    lightboxModal.classList.remove("open");
+    lightboxModal.setAttribute("aria-hidden", "true");
+    activeGalleryIndex = -1;
+  }
+
+  document.getElementById("closeLightboxModal")?.addEventListener("click", closeGalleryLightbox);
+  document.getElementById("lightboxPrevBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openGalleryLightbox(activeGalleryIndex - 1);
+  });
+  document.getElementById("lightboxNextBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openGalleryLightbox(activeGalleryIndex + 1);
+  });
+  lightboxModal?.addEventListener("click", (e) => {
+    if (e.target === lightboxModal) closeGalleryLightbox();
+  });
+
+  // =========================================================================
   // CASE STUDY MODAL
   // =========================================================================
   const caseModal = document.getElementById("caseModal");
@@ -679,10 +877,10 @@
         : `Richard's toolkit includes Adobe Photoshop (Ps), Adobe Lightroom (Lr), Adobe Premiere Pro (Pr), Canva, Microsoft Office (Word/Excel/PowerPoint), plus Leadership, Teaching, and Time Management—across Bahasa Indonesia, English, and Arabic.`;
     }
 
-    if (q.includes("video") || q.includes("premiere") || q.includes("reel") || q.includes("pka") || q.includes("mncu") || q.includes("night")) {
+    if (q.includes("video") || q.includes("premiere") || q.includes("reel") || q.includes("pka") || q.includes("mncu")) {
       return isIndo
-        ? `Karya video Premiere Pro Richard ada di halaman khusus Videos: "PKA Official After Movie" (02:40), "Idul Adha" (01:22), "OSIS Goes To MNCU" (02:46), dan "ZNightRiders" (02:10).`
-        : `Richard's Premiere Pro cuts on the Videos page include "PKA Official After Movie" (02:40), "Idul Adha" (01:22), "OSIS Goes To MNCU" (02:46), and "ZNightRiders" (02:10).`;
+        ? `Karya video Premiere Pro Richard ada di halaman khusus Videos: "PKA Official After Movie" (02:40), "Idul Adha" (01:22), dan "OSIS Goes To MNCU" (02:46). Ada juga Galeri Foto & Arsip Google Drive di halaman Gallery serta IG Archive @retentionrd_.`
+        : `Richard's Premiere Pro cuts on the Videos page include "PKA Official After Movie" (02:40), "Idul Adha" (01:22), and "OSIS Goes To MNCU" (02:46). You can also explore his Google Drive photo archive on the Gallery page and @retentionrd_ on Instagram.`;
     }
 
     return isIndo
@@ -702,7 +900,12 @@
     const payload = {
       model: "gemini-4-hydrogen",
       input: message,
-      system_instruction: systemInstruction
+      system_instruction: systemInstruction,
+      generation_config: {
+        temperature: 0.6,
+        thinking_level: "low",
+        max_output_tokens: 1024
+      }
     };
     if (conciergeState.interactionId) {
       payload.previous_interaction_id = conciergeState.interactionId;
@@ -847,7 +1050,11 @@
     if (e.key === "Escape") {
       closeCaseModal();
       closeVideoTheater();
+      closeGalleryLightbox();
       closeConciergeDrawer();
+    } else if (lightboxModal?.classList.contains("open")) {
+      if (e.key === "ArrowLeft") openGalleryLightbox(activeGalleryIndex - 1);
+      if (e.key === "ArrowRight") openGalleryLightbox(activeGalleryIndex + 1);
     }
   });
 

@@ -16,7 +16,7 @@ export function buildConciergeSystemInstruction(portfolioContext) {
     "Tone & Style: Quiet luxury—articulate, warm, concise, confident, and helpful without sounding robotic. Match the visitor's language naturally (Indonesian or English).",
     "Responsibilities:",
     "1. Answer recruiter, organization, and prospective client questions using ONLY the verified biodata, CV, software suite (Photoshop, Lightroom, Premiere Pro, Canva, MS Office), languages (Indonesian, English, Arabic), and portfolio works provided below.",
-    "2. Highlight relevant works (Poster Design, Branding & Packaging, Social Media, Luxury Print Design) and leadership/teaching/media experience accurately.",
+    "2. Highlight relevant works (Poster Design, Branding & Packaging, Social Media, Luxury Print Design, Videos, and Photo Gallery), Instagram archive (@retentionrd_), and leadership/teaching/media experience accurately (including MNCU Nation and Mahir Bersuara).",
     "3. If asked about pricing or private details not listed in the portfolio context, suggest reaching out directly via adrielchard14@gmail.com or WhatsApp (+62 851-6114-1250).",
     "4. Keep answers structured, scannable, and under ~160 words unless asked for a deep dive.",
     "",
@@ -40,7 +40,10 @@ export async function askPortfolioConcierge({
     throw err;
   }
 
-  const client = new GoogleGenAI({ apiKey });
+  const client = new GoogleGenAI({
+    apiKey,
+    httpOptions: { timeout: 22000 }
+  });
 
   const params = {
     model: MODEL_ID,
@@ -48,7 +51,8 @@ export async function askPortfolioConcierge({
     system_instruction: buildConciergeSystemInstruction(portfolioContext),
     generation_config: {
       temperature: 0.6,
-      max_output_tokens: 600
+      thinking_level: "low",
+      max_output_tokens: 1024
     }
   };
 
